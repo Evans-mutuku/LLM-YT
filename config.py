@@ -26,4 +26,4 @@ if __name__ == '__main__':
         print(f'GPU          : {torch.cuda.get_device_name(0)}')
         print(f'VRAM         : {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB')
     elif DEVICE == 'cpu':
-        print('No GPU found — training will run on CPU (slower but works fine)')
+        print('No GPU found - training will run on CPU (slower but works fine)')

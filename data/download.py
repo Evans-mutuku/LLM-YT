@@ -21,7 +21,7 @@ OUTPUT_PATH = 'data/input.txt'
 def download(url: str = DATASET_URL, dest: str = OUTPUT_PATH) -> None:
     if os.path.exists(dest):
         size = os.path.getsize(dest)
-        print(f'File already exists: {dest}  ({size:,} bytes) — skipping download.')
+        print(f'File already exists: {dest}  ({size:,} bytes) - skipping download.')
         return
 
     print(f'Downloading from:\n  {url}')

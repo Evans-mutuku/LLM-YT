@@ -18,10 +18,10 @@ from config import get_device
 from model.gpt import SimpleGPT
 from data.loader import get_batch
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # Configuration
 # Reduce batch_size or block_size if you run out of memory (OOM).
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 CONFIG = {
     # Model architecture
     'n_embd'     : 384,    # Embedding dimension
@@ -46,9 +46,9 @@ CONFIG = {
 }
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # Learning rate schedule
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 def get_lr(step: int) -> float:
     max_lr       = CONFIG['learning_rate']
     min_lr       = CONFIG['min_lr']
@@ -65,9 +65,9 @@ def get_lr(step: int) -> float:
     return min_lr + coeff * (max_lr - min_lr)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # Loss estimation
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @torch.no_grad()
 def estimate_loss(
     model: SimpleGPT,
@@ -93,9 +93,9 @@ def estimate_loss(
     return results
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # Main training loop
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 def train() -> SimpleGPT:
     device = get_device()
     print(f'Training on : {device}\n')
@@ -127,7 +127,7 @@ def train() -> SimpleGPT:
     # Training
     print('\nStarting training ...\n')
     print(f'{"Step":>6}  {"Train loss":>10}  {"Val loss":>10}  {"LR":>8}  {"Time":>6}')
-    print('─' * 55)
+    print('-' * 55)
 
     start = time.time()
     train_losses = []
@@ -135,7 +135,7 @@ def train() -> SimpleGPT:
 
     for step in range(CONFIG['max_steps'] + 1):
 
-        # ── Evaluate ───────────────────────────────────────────────────────
+        # -- Evaluate -------------------------------------------------------
         if step % CONFIG['eval_interval'] == 0:
             losses  = estimate_loss(model, train_data, val_data, device)
             elapsed = time.time() - start
@@ -153,7 +153,7 @@ def train() -> SimpleGPT:
         if step == CONFIG['max_steps']:
             break   # Evaluation-only on final step
 
-        # ── Forward + backward ─────────────────────────────────────────────
+        # -- Forward + backward ---------------------------------------------
         x, y = get_batch(
             'train', train_data, val_data,
             CONFIG['block_size'], CONFIG['batch_size'], device,
@@ -172,7 +172,7 @@ def train() -> SimpleGPT:
 
         optimizer.step()
 
-    # ── Save checkpoint ────────────────────────────────────────────────────
+    # -- Save checkpoint ----------------------------------------------------
     import os
     os.makedirs('model', exist_ok=True)
     checkpoint_path = 'model/simple_gpt.pt'
@@ -184,9 +184,9 @@ def train() -> SimpleGPT:
         },
         checkpoint_path,
     )
-    print(f'\nModel saved → {checkpoint_path}')
+    print(f'\nModel saved ->{checkpoint_path}')
 
-    # ── Optional loss plot ────────────────────────────────────────────────
+    # -- Optional loss plot ------------------------------------------------
     try:
         import matplotlib.pyplot as plt
         steps = list(range(0, CONFIG['max_steps'] + 1, CONFIG['eval_interval']))
@@ -199,7 +199,7 @@ def train() -> SimpleGPT:
         plt.legend()
         plt.tight_layout()
         plt.savefig('model/loss_curve.png', dpi=120)
-        print('Loss curve  → model/loss_curve.png')
+        print('Loss curve  -> model/loss_curve.png')
     except ImportError:
         pass
 

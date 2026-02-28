@@ -79,7 +79,7 @@ def prepare(input_path: str = INPUT_PATH) -> None:
     encoded     = encode(sample, stoi)
     decoded     = decode(encoded, itos)
     assert decoded == sample, 'Round-trip encode→decode failed!'
-    print(f'Encode/decode OK : "{sample}" → {encoded} → "{decoded}"')
+    print(f'Encode/decode OK : "{sample}" -> {encoded} -> "{decoded}"')
 
     # ── 5. Save tensors ──────────────────────────────────────────────────────
     torch.save(train_data, TRAIN_PATH)

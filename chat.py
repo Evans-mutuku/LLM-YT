@@ -1,5 +1,5 @@
 """
-chat.py — Interactive chat interface for SimpleGPT.
+chat.py - Interactive chat interface for SimpleGPT.
 
 Usage:
     python chat.py
@@ -8,7 +8,7 @@ Usage:
 How it works:
   • You type a prompt (any text).
   • The model continues your text for `--tokens` characters.
-  • This is a generative language model, not a question-answering model —
+  • This is a generative language model, not a question-answering model -
     it produces text that *follows* your prompt in the style of its training data.
   • For Shakespeare-trained model, try prompts like:
       "HAMLET:" or "To be," or "JULIET:\nO,"
@@ -26,25 +26,25 @@ from config import get_device
 
 
 HELP_TEXT = """
-─────────────────────────────────────────────────────────────────
- SimpleGPT Chat — Tips
-─────────────────────────────────────────────────────────────────
- This model CONTINUES your text — it's not a Q&A chatbot.
+-----------------------------------------------------------------
+ SimpleGPT Chat - Tips
+-----------------------------------------------------------------
+ This model CONTINUES your text - it's not a Q&A chatbot.
  The output will be in the style of the training data.
 
  For a Shakespeare-trained model, try:
-   → ROMEO:
-   → HAMLET:\nTo be or not to be,
-   → KING LEAR:\n
+   -> ROMEO:
+   -> HAMLET:\nTo be or not to be,
+   -> KING LEAR:\n
 
  Commands:
-   help   — show this message
-   quit   — exit
-   exit   — exit
-   /temp  0.8   — change temperature on the fly
-   /topk  40    — change top-k sampling on the fly
-   /len   300   — change output length on the fly
-─────────────────────────────────────────────────────────────────
+   help   - show this message
+   quit   - exit
+   exit   - exit
+   /temp  0.8   - change temperature on the fly
+   /topk  40    - change top-k sampling on the fly
+   /len   300   - change output length on the fly
+-----------------------------------------------------------------
 """
 
 
@@ -124,12 +124,12 @@ def main() -> None:
         'max_tokens'  : args.tokens,
     }
 
-    print('═' * 60)
+    print('=' * 60)
     print(' SimpleGPT Chat')
     print(f' Device: {device}  |  Temperature: {state["temperature"]}  |  '
           f'Top-k: {state["top_k"]}  |  Tokens: {state["max_tokens"]}')
     print(' Type "help" for tips, "quit" to exit.')
-    print('═' * 60 + '\n')
+    print('=' * 60 + '\n')
 
     while True:
         try:
@@ -143,7 +143,7 @@ def main() -> None:
 
         lower = user_input.lower()
 
-        # ── Built-in commands ──────────────────────────────────────────────
+        # -- Built-in commands ----------------------------------------------
         if lower in ('quit', 'exit'):
             print('Goodbye!')
             break
@@ -177,7 +177,7 @@ def main() -> None:
                 print('Usage: /len 300')
             continue
 
-        # ── Generate ──────────────────────────────────────────────────────
+        # -- Generate ------------------------------------------------------
         print('\nModel:', end=' ', flush=True)
         response = generate(
             model, stoi, itos,
