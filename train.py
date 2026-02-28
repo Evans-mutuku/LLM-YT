@@ -20,21 +20,26 @@ from data.loader import get_batch
 
 # -----------------------------------------------------------------------------
 # Configuration
-# Reduce batch_size or block_size if you run out of memory (OOM).
+#
+# CPU-friendly defaults (~1 hour, produces readable English):
+#   n_embd=192, n_head=4, n_layer=4, block_size=128, batch_size=32
+#
+# GPU / full 10M model (~1-2 hours on GPU, ~12 hours on CPU):
+#   n_embd=384, n_head=6, n_layer=6, block_size=256, batch_size=64
 # -----------------------------------------------------------------------------
 CONFIG = {
     # Model architecture
-    'n_embd'     : 384,    # Embedding dimension
-    'n_head'     : 6,      # Attention heads (must divide n_embd evenly)
-    'n_layer'    : 6,      # Transformer blocks
-    'block_size' : 256,    # Context length (tokens)
-    'dropout'    : 0.2,    # Regularisation dropout
+    'n_embd'     : 192,    # Embedding dimension  (must be divisible by n_head)
+    'n_head'     : 4,      # Attention heads
+    'n_layer'    : 4,      # Transformer blocks
+    'block_size' : 128,    # Context length (tokens)
+    'dropout'    : 0.1,    # Regularisation dropout
 
     # Training
-    'batch_size'    : 64,    # ↓ to 32 or 16 if OOM
-    'max_steps'     : 5000,  # Training iterations (↑ for better quality)
+    'batch_size'    : 32,    # Sequences per step
+    'max_steps'     : 5000,  # Training iterations (~1 hr on CPU, good English output)
     'eval_interval' : 500,   # Print loss every N steps
-    'eval_iters'    : 200,   # Batches to average for loss estimate
+    'eval_iters'    : 100,   # Batches to average for loss estimate
 
     # Learning rate schedule (cosine decay with linear warmup)
     'learning_rate' : 3e-4,
